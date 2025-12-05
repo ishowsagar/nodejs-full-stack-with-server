@@ -170,24 +170,41 @@ project-root/
 
 ---
 
-## 🗺️ Project Flowchart
+## 🗺️ Project File Flowchart / Mind Map
 
 ```
-User/browser
-  |
-  v
-server.js (routes requests)
-  |
-  +--> /api (handleRoutes.js)
-  |       |-- handleGet/handlePost (data.json)
-  |
-  +--> /api/news (handleNews, stories.js, SSE)
-  |
-  +--> static files (serveStatic.js, public/)
-  |
-  v
-sendResponse.js (all responses)
+project-root/
+│
+├── server.js
+│     │
+│     ├───> utils.js/serveStatic.js
+│     │         ├───> utils.js/sendResponse.js
+│     │         └───> utils.js/getContentType.js
+│     │
+│     ├───> handlers/handleRoutes.js
+│     │         ├───> utils.js/getData.js
+│     │         │         └───> data/data.json
+│     │         ├───> utils.js/addNewSighting.js
+│     │         │         └───> utils.js/getData.js
+│     │         ├───> utils.js/sanitizedInput.js
+│     │         ├───> utils.js/parseJsonBody.js
+│     │         └───> data/stories.js (for live news)
+│     │
+│     └───> public/ (static files: html, css, js, images)
+│
+├── events/sightingEvents.js
+│     └───> utils.js/createAlert.js
+│
+└── package.json
 ```
+
+**Legend:**
+
+- Arrows (`───>`) show which files import or use which modules.
+- Indentation shows dependency or usage hierarchy.
+- `public/` contains all static assets served to the browser.
+
+This mind map helps you visualize how all files are connected and how data flows through your project!
 
 ---
 
