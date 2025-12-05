@@ -115,4 +115,80 @@ project-root/
 
 ---
 
-## 🎉 You now have a modular, creative static file server!
+---
+
+## 🌍 Deployment & Hosting
+
+- You can deploy this project on platforms like **Render**, **Railway**, or a VPS.
+- For Render:
+  - Push your code to GitHub.
+  - Create a new Web Service on [https://render.com/](https://render.com/).
+  - Set the start command to `npm start`.
+  - Leave "Root Directory" blank if your `server.js` is in the root.
+  - Choose any region (e.g., US East) — your app will be accessible globally.
+- **Free plan note:**
+  - Your site will "sleep" after ~15 minutes of inactivity.
+  - First request after sleep may take 50+ seconds to respond.
+  - Your site/data are not deleted, just slow to wake up.
+  - Upgrade for always-on performance.
+
+---
+
+## 🔗 API & Live News Flow
+
+**API Endpoints:**
+
+- `/api` — Main API for GET/POST sightings
+- `/api/news` — Live news updates (Server-Sent Events)
+
+**How live news works:**
+
+```
+┌─────────────┐        ┌──────────────┐        ┌──────────────┐
+│  news.js    │ <====> │  /api/news   │ <====> │ stories.js   │
+└─────────────┘        └──────────────┘        └──────────────┘
+  (EventSource)         (SSE endpoint)         (news array)
+```
+
+- The frontend uses `EventSource` to connect to `/api/news`.
+- The server sends a random story every 3 seconds.
+- The client updates the DOM with each new story.
+
+**API URL after deployment:**
+
+- `https://your-app-name.onrender.com/api`
+- `https://your-app-name.onrender.com/api/news`
+
+---
+
+## 🛡️ Common Issues & Solutions
+
+- **Slow loading after inactivity:** This is normal on Render's free plan. Wait and refresh.
+- **Page not loading:** Check Render dashboard logs for errors. Make sure your build succeeded.
+- **Module not found:** Always use `.js` extension in ES module imports.
+- **Static files not loading:** Ensure your server serves the `public` directory for all static assets.
+
+---
+
+## 🗺️ Project Flowchart
+
+```
+User/browser
+  |
+  v
+server.js (routes requests)
+  |
+  +--> /api (handleRoutes.js)
+  |       |-- handleGet/handlePost (data.json)
+  |
+  +--> /api/news (handleNews, stories.js, SSE)
+  |
+  +--> static files (serveStatic.js, public/)
+  |
+  v
+sendResponse.js (all responses)
+```
+
+---
+
+## 🎉 You now have a modular, creative static file server with live news, API, and deployment notes!
